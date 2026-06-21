@@ -1,79 +1,266 @@
-# Spark DataFrame Assignment
+<!--
+  Spark DataFrame Superstore Analysis
+  Author: Sanni Kumar Gupta
+  Professional README for Celebal Technologies Data Engineering assignment
+-->
 
-![Project Cover](outputs/screenshots/cover_image.png)
+# Spark DataFrame Superstore Analysis 🚀
 
-Author
-------
-Sanni Kumar Gupta
+![Cover Image](outputs/screenshots/cover_image.png)
 
-Overview
---------
-This repository demonstrates a PySpark data pipeline applied to the "Sample - Superstore" dataset. It shows how to load CSV data into Spark, inspect and clean it, run filtering and aggregations, and write outputs into CSV files. The main, runnable implementation lives in `src/spark_assignment.py` and an exploratory notebook is available at `notebook/Spark_DataFrame_Assignment.ipynb`.
+**Author:** Sanni Kumar Gupta
 
-Repository layout (actual files)
---------------------------------
-```
-e:/celabal/Spark-DataFrame-Assignment/
-├─ data/
-│  └─ Sample - Superstore.csv
-├─ notebook/
-│  └─ Spark_DataFrame_Assignment.ipynb
-├─ outputs/
-│  ├─ aggregated_data/                  # Aggregation output is written here (folder with CSV parts)
-│  ├─ cleaned_data/                     # (optional) location for cleaned CSV output
-│  └─ screenshots/                      # Screenshots used in documentation
-│     ├─ cover_image.png
-│     ├─ 01_spark_session_created.png
-│     ├─ 02_dataset_loaded.png
-│     ├─ 03_schema.png
-│     ├─ 04_first_5_rows.png
-│     ├─ 05_null_value_check.png
-│     ├─ 06_duplicate_removal.png
-│     ├─ 07_column_rename.png
-│     ├─ 08_filter_furniture.png
-│     ├─ 09_filter_west_region.png
-│     ├─ 10_aggregation_functions.png
-│     ├─ 11_groupby_category.png
-│     ├─ 12_groupby_region.png
-│     ├─ 13_groupby_filter_condition.png
-│     ├─ 14_wide_transformation_shuffle.png
-│     └─ 15_final_pipeline.png
-├─ src/
-│  └─ spark_assignment.py               # Main PySpark script
-├─ test_spark.py                        # Basic checks (optional)
-└─ requirements.txt                     # Python dependencies
-```
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)
+[![PySpark](https://img.shields.io/badge/PySpark-%EF%BC%88Spark%EF%BC%89-orange)](https://spark.apache.org/)
+[![Apache Spark](https://img.shields.io/badge/Apache%20Spark-3.0%2B-yellowgreen)](https://spark.apache.org/)
+[![Data Engineering](https://img.shields.io/badge/Data%20Engineering-Project-lightgrey)](#)
 
-What the main script (`src/spark_assignment.py`) does
-----------------------------------------------------
-- Prints environment diagnostics (JAVA_HOME, HADOOP_HOME, presence of winutils.exe) before importing PySpark.
-- Starts a SparkSession with master `local[*]` and app name `SuperstoreAssignment`.
-- Loads the CSV from `data/Sample - Superstore.csv` with `header=True, inferSchema=True`.
-- Shows schema and sample rows, then performs cleaning steps:
-	- Drops exact duplicates
-	- Trims string columns and converts empty strings to null
-	- Casts numeric columns (Sales, Quantity, Discount, Profit) to appropriate types
-	- Fills Discount nulls with 0.0 and drops rows missing critical fields
-	- Renames some columns to snake_case (e.g. `Row ID` -> `row_id`, `Order ID` -> `order_id`)
-- Demonstrates filters (Furniture in West, quantity ranges).
-- Runs aggregations grouped by `Region` and `Category` and writes the aggregated result to:
-	- `outputs/aggregated_data/region_category_agg/` (CSV files, coalesced to 1 file)
+---
 
-Requirements
-------------
-Content of `requirements.txt` in this repository:
+## Project Overview
+
+This project demonstrates an end-to-end PySpark DataFrame pipeline built for the "Sample - Superstore" dataset. The goal is to showcase practical data engineering skills: efficient data ingestion, schema handling, cleaning, filtering, aggregation and writing durable outputs. The implementation is suitable for a local development environment (Windows) and is intended as a portfolio-quality submission for a Data Engineering assignment at Celebal Technologies.
+
+Why Spark?
+- Scalability: Spark can handle larger-than-memory datasets and parallelize operations across cores/nodes.
+- Performance: Built-in optimizations (Catalyst, Tungsten) and efficient shuffles for groupBy/aggregation.
+- Familiar APIs: DataFrame API makes transformation logic concise and production-friendly.
+
+Business value
+- Cleaned, aggregated sales data provides immediate insights for product and region performance, enabling data-driven decisions such as inventory planning and targeted marketing.
+
+---
+
+## Assignment Objectives
+
+- Understand Spark fundamentals and the DataFrame API
+- Learn about DataFrame immutability and lazy evaluation
+- Data cleaning: trim strings, cast types, fill/drop nulls
+- Duplicate detection and removal
+- Filtering and conditional selection
+- Aggregations (sum, avg, min, max, count)
+- GroupBy and multi-dimensional analysis
+- Wide transformations and shuffle behavior (repartition/join)
+- Schema modifications and column normalization
+- Build a complete processing pipeline with CSV inputs and outputs
+
+---
+
+## Dataset Information
+
+| Property | Value |
+|---|---:|
+| Dataset name | Sample - Superstore.csv |
+| Rows (loaded) | 9,994 |
+| Columns | 21 |
+| Source | Provided for Celebal Technologies assignment |
+| Key fields | Order ID, Order Date, Customer ID, Product ID, Category, Region, Sales, Profit |
+
+---
+
+## Project Architecture
 
 ```
-pyspark
-pandas
-jupyter
+CSV Dataset
+    ↓
+Data Loading (Spark CSV reader)
+    ↓
+Data Cleaning (trim, cast, fillna, dropna)
+    ↓
+Filtering (category/region/conditions)
+    ↓
+Aggregations (sum/avg/min/max/count)
+    ↓
+GroupBy Analysis (Category, Region)
+    ↓
+Shuffle / Wide Transformations (repartition, joins)
+    ↓
+Final Output (CSV in outputs/aggregated_data/)
 ```
 
-Note: A working Java runtime is required for PySpark. On Windows you may also need a Hadoop winutils binary and appropriate `HADOOP_HOME` configured. The script prints environment diagnostics to help.
+---
 
-How to run (Windows-focused)
-----------------------------
-1. Create and activate a virtual environment and install dependencies:
+## Repository Structure
+
+```
+Spark-DataFrame-Assignment/
+├── data/
+│   └── Sample - Superstore.csv
+├── notebook/
+│   └── Spark_DataFrame_Assignment.ipynb
+├── outputs/
+│   ├── cleaned_data/
+│   ├── aggregated_data/
+│   └── screenshots/
+├── src/
+│   ├── spark_assignment.py
+│   └── test_spark.py
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Spark Operations Implemented (high level)
+
+### Data Loading
+- Reading CSV with `header=True` and `inferSchema=True`.
+
+### Data Cleaning
+- Remove duplicates with `dropDuplicates()`
+- Trim string columns and convert empty strings to NULL
+- Cast numeric-like columns to proper numeric types
+- Fill or drop missing values for critical columns
+
+### Schema Transformation
+- Rename verbose column names to snake_case for consistency
+
+### Filtering
+- Category-based filters (e.g., `Category == 'Furniture'`)
+- Region-based filters (e.g., `Region == 'West'`)
+- Conditional filters (quantity range, sales thresholds)
+
+### Aggregation
+- `count()`, `sum()`, `avg()`, `min()`, `max()` across groups
+
+### GroupBy Analysis
+- Multi-dimensional aggregation by `Region` and `Category`
+
+### Wide Transformations
+- `repartition()` to demonstrate shuffle behavior
+- Joins to enrich rows with aggregated metrics
+
+---
+
+## Screenshots & Explanations
+
+All screenshots are in `outputs/screenshots/`. Each image below has a short explanation of what it demonstrates.
+
+### 01 — Spark Session Created
+![Spark Session](outputs/screenshots/01_spark_session_created.png)
+Shows successful SparkSession creation and a printed message confirming the session is up before data processing begins.
+
+### 02 — Dataset Loaded (rows & columns)
+![Dataset Loaded](outputs/screenshots/02_dataset_loaded.png)
+Demonstrates CSV load with inferred schema, plus counts of rows and columns (initial ingestion check).
+
+### 03 — Schema Inference
+![Schema](outputs/screenshots/03_schema.png)
+Displays the inferred schema, field names and data types (including which columns were detected as integer/double/string).
+
+### 04 — First 5 Rows (Sample)
+![First 5 Rows](outputs/screenshots/04_first_5_rows.png)
+A raw sample of the dataset via `df.show(5, truncate=False)` to verify field values and delimiters.
+
+### 05 — Null Value Check
+![Null Checks](outputs/screenshots/05_null_value_check.png)
+Shows a column-wise null count to identify missing data and plan for imputations or row drops.
+
+### 06 — Duplicate Removal
+![Duplicate Removal](outputs/screenshots/06_duplicate_removal.png)
+Verifies whether duplicates exist and confirms `dropDuplicates()` result (rows before/after).
+
+### 07 — Column Rename Confirmation
+![Column Rename](outputs/screenshots/07_column_rename.png)
+Shows `withColumnRenamed` results: original names converted to snake_case for downstream convenience.
+
+### 08 — Filter: Furniture
+![Filter Furniture](outputs/screenshots/08_filter_furniture.png)
+Example filter demonstrating a category-specific selection (`Category == 'Furniture'`) and sample rows.
+
+### 09 — Filter: West Region
+![Filter West](outputs/screenshots/09_filter_west_region.png)
+Example filter selecting rows where `Region == 'West'` to illustrate regional analysis.
+
+### 10 — Aggregation Functions
+![Aggregations](outputs/screenshots/10_aggregation_functions.png)
+Shows aggregate metrics like total sales, average sales, min/max for quick KPIs.
+
+### 11 — GroupBy: Category
+![GroupBy Category](outputs/screenshots/11_groupby_category.png)
+Category-level aggregation showing total sales and total profit per Category.
+
+### 12 — GroupBy: Region
+![GroupBy Region](outputs/screenshots/12_groupby_region.png)
+Region-level aggregation illustrating differences in sales and profit across regions.
+
+### 13 — GroupBy + Filter Condition
+![GroupBy Filter](outputs/screenshots/13_groupby_filter_condition.png)
+Applies a post-aggregation filter (e.g., `total_sales > 10000`) to surface significant groups.
+
+### 14 — Wide Transformation / Shuffle
+![Shuffle](outputs/screenshots/14_wide_transformation_shuffle.png)
+Illustrates repartitioning and exchange/hash partitioning in the physical plan — useful to explain shuffle costs.
+
+### 15 — Final Pipeline Summary
+![Final Pipeline](outputs/screenshots/15_final_pipeline.png)
+Snapshot of the final pipeline steps and a summary of produced outputs.
+
+---
+
+## Key Insights (example)
+
+- Technology category generated the highest sales in this dataset.
+- West region shows strong sales performance compared to others.
+- No (or very few) duplicate records were present after deduplication.
+- Null values were limited and handled with targeted fills or row drops for critical fields.
+- Aggregations enabled quick identification of high-performing categories/regions for business decisions.
+
+---
+
+## Code Highlights (snippets)
+
+### Create Spark session
+```python
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder \
+    .master("local[*]") \
+    .appName("SuperstoreAssignment") \
+    .getOrCreate()
+```
+
+### Read CSV with schema inference
+```python
+df = spark.read.csv(
+    data_path,
+    header=True,
+    inferSchema=True
+)
+```
+
+### Drop duplicates and handle nulls
+```python
+df_clean = df.dropDuplicates()
+# Trim string columns and convert empty strings to null
+from pyspark.sql import functions as F
+str_cols = [c for c, t in df_clean.dtypes if t == 'string']
+for c in str_cols:
+    df_clean = df_clean.withColumn(c, F.trim(F.when(F.col(c) == "", None).otherwise(F.col(c))))
+
+# Cast numeric columns
+from pyspark.sql.types import DoubleType, IntegerType
+df_clean = df_clean.withColumn("Sales", F.col("Sales").cast(DoubleType()))
+```
+
+### GroupBy aggregation example
+```python
+agg = df_clean.groupBy('Region', 'Category').agg(
+    F.count('*').alias('order_count'),
+    F.sum('Sales').alias('total_sales'),
+    F.avg('Profit').alias('avg_profit')
+)
+
+agg.orderBy(F.desc('total_sales')).show(20, truncate=False)
+```
+
+---
+
+## Installation (Windows)
+
+1. Install Java (JDK 11+), then set `JAVA_HOME`.
+2. (Windows) Download `winutils.exe` that matches your Hadoop version and place it under `%HADOOP_HOME%\bin`.
+3. Create and activate a Python virtual environment:
 
 ```powershell
 python -m venv .venv
@@ -81,103 +268,56 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-2. Ensure Java is available and environment variables are set (Windows example):
+4. Ensure environment variables are set (temporary example):
 
 ```powershell
-# set these permanently in System Properties or for the current session
 setx JAVA_HOME "C:\\Program Files\\Java\\jdk-11.0.x"
 setx HADOOP_HOME "C:\\hadoop"
-# Place winutils.exe in %HADOOP_HOME%\\bin (only needed on some Windows Spark setups)
 ```
 
-3. Run the pipeline script:
+---
+
+## Run the project
+
+Install dependencies and run the main script:
 
 ```powershell
-python src\\spark_assignment.py
+pip install -r requirements.txt
+python src\spark_assignment.py
+
+# Optional: open the notebook
+jupyter notebook notebook\Spark_DataFrame_Assignment.ipynb
 ```
 
-4. Open the notebook for interactive exploration (optional):
+Outputs are written to `outputs/aggregated_data/region_category_agg/` as CSV part files (script coalesces to a single part file when writing).
 
-```powershell
-jupyter notebook notebook\\Spark_DataFrame_Assignment.ipynb
-```
+---
 
-Outputs produced
-----------------
-- Aggregated CSV files under `outputs/aggregated_data/region_category_agg/` (Spark writes part files; the script coalesces to one part file).
-- (Optional) cleaned dataset can be written to `outputs/cleaned_data/` by modifying the script.
+## Challenges faced
 
-Screenshots (what each file documents)
--------------------------------------
-- `cover_image.png` — Project cover/banner used in the README
-- `01_spark_session_created.png` — Spark session started message
-- `02_dataset_loaded.png` — Rows and columns after loading dataset
-- `03_schema.png` — Inferred schema printed by `df.printSchema()`
-- `04_first_5_rows.png` — `df.show(5, truncate=False)` sample
-- `05_null_value_check.png` — null counts per column (inspection)
-- `06_duplicate_removal.png` — check showing duplicate removal results
-- `07_column_rename.png` — column rename to snake_case confirmation
-- `08_filter_furniture.png` — filtered rows where Category == Furniture
-- `09_filter_west_region.png` — filtered rows where Region == West
-- `10_aggregation_functions.png` — aggregation examples (sum/avg/min/max)
-- `11_groupby_category.png` — groupBy Category aggregation
-- `12_groupby_region.png` — groupBy Region aggregation
-- `13_groupby_filter_condition.png` — aggregated filter examples (e.g., total_sales > threshold)
-- `14_wide_transformation_shuffle.png` — screenshot illustrating repartition/join (shuffle)
-- `15_final_pipeline.png` — final pipeline summary / outputs
+- Java / JDK configuration errors on Windows (common when JAVA_HOME points to JRE instead of JDK)
+- `HADOOP_HOME` and obtaining the correct `winutils.exe` for running PySpark on Windows
+- Spark CSV writes produce directory of part-files — additional scripting required to produce a single consolidated CSV
+- Ensuring schema inference is correct for numeric and date-like fields (casting required)
 
-Notes & troubleshooting
------------------------
-- If the script fails with JVM errors, confirm Java is installed and `JAVA_HOME` points to a JDK, not a JRE.
-- On Windows, Spark sometimes requires `winutils.exe` in `HADOOP_HOME\\bin`. The script prints the path it checks.
-- If output CSV isn't a single file, look inside the target directory (Spark writes part files). The script attempts to coalesce to one part but still writes into a directory.
+---
 
-Contact
--------
-Author: Sanni Kumar Gupta
+## Learning outcomes
 
-Screenshots gallery
--------------------
-Below is a quick visual gallery of the key outputs and stages from the pipeline. Images are stored in `outputs/screenshots/`.
+- Practical experience with Spark DataFrames and lazy evaluation
+- Data cleaning and schema design for large CSV data
+- Performing efficient aggregations and understanding shuffle costs
+- Building an end-to-end pipeline capable of producing business-ready outputs
 
-<!-- Use medium width for readability in GitHub README -->
-<table>
-	<tr>
-		<td align="center"><img src="outputs/screenshots/cover_image.png" alt="Cover" width="420"/><br/><strong>Cover Image</strong></td>
-		<td align="center"><img src="outputs/screenshots/01_spark_session_created.png" alt="Spark session" width="420"/><br/><strong>Spark session started</strong></td>
-	</tr>
-	<tr>
-		<td align="center"><img src="outputs/screenshots/02_dataset_loaded.png" alt="Dataset loaded" width="420"/><br/><strong>Dataset loaded (rows & cols)</strong></td>
-		<td align="center"><img src="outputs/screenshots/03_schema.png" alt="Schema" width="420"/><br/><strong>Inferred schema</strong></td>
-	</tr>
-	<tr>
-		<td align="center"><img src="outputs/screenshots/04_first_5_rows.png" alt="First rows" width="420"/><br/><strong>First 5 rows (sample)</strong></td>
-		<td align="center"><img src="outputs/screenshots/05_null_value_check.png" alt="Null checks" width="420"/><br/><strong>Null value inspection</strong></td>
-	</tr>
-	<tr>
-		<td align="center"><img src="outputs/screenshots/06_duplicate_removal.png" alt="Dedup" width="420"/><br/><strong>Duplicate removal check</strong></td>
-		<td align="center"><img src="outputs/screenshots/07_column_rename.png" alt="Rename" width="420"/><br/><strong>Column rename confirmation</strong></td>
-	</tr>
-	<tr>
-		<td align="center"><img src="outputs/screenshots/08_filter_furniture.png" alt="Filter furniture" width="420"/><br/><strong>Filter: Furniture</strong></td>
-		<td align="center"><img src="outputs/screenshots/09_filter_west_region.png" alt="Filter west" width="420"/><br/><strong>Filter: West region</strong></td>
-	</tr>
-	<tr>
-		<td align="center"><img src="outputs/screenshots/10_aggregation_functions.png" alt="Aggregations" width="420"/><br/><strong>Aggregation functions (sum/avg/min/max)</strong></td>
-		<td align="center"><img src="outputs/screenshots/11_groupby_category.png" alt="GroupBy category" width="420"/><br/><strong>GroupBy: Category</strong></td>
-	</tr>
-	<tr>
-		<td align="center"><img src="outputs/screenshots/12_groupby_region.png" alt="GroupBy region" width="420"/><br/><strong>GroupBy: Region</strong></td>
-		<td align="center"><img src="outputs/screenshots/13_groupby_filter_condition.png" alt="Agg filter" width="420"/><br/><strong>Aggregates with filter</strong></td>
-	</tr>
-	<tr>
-		<td align="center"><img src="outputs/screenshots/14_wide_transformation_shuffle.png" alt="Shuffle" width="420"/><br/><strong>Wide transformation / shuffle</strong></td>
-		<td align="center"><img src="outputs/screenshots/15_final_pipeline.png" alt="Final pipeline" width="420"/><br/><strong>Final pipeline summary</strong></td>
-	</tr>
-</table>
+---
 
-Design and tone
----------------
-I made the README factual and professional — if you'd like a shorter project summary (for a portfolio) or a longer walkthrough with code snippets and links to notebook cells, I can add that next.
+## Conclusion
 
+This assignment demonstrates a complete PySpark DataFrame pipeline for the Sample Superstore dataset. It includes robust data cleaning, exploratory filtering, groupBy aggregations and shuffle-aware wide transformations. The code and documentation are prepared for submission to Celebal Technologies as a data engineering assignment and are suitable for inclusion in a recruiter-facing portfolio.
 
+---
+
+If you'd like, I can now:
+- embed smaller thumbnails instead of full-width images in the README, or
+- create a `run.bat` to automate the Windows setup and run steps, or
+- add a small script to merge Spark part files into a single CSV (convenience utility).
