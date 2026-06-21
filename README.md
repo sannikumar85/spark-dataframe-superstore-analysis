@@ -317,6 +317,30 @@ This assignment demonstrates a complete PySpark DataFrame pipeline for the Sampl
 
 ---
 
+---
+
+## 👨‍💻 Author
+
+**Sanni Kumar Gupta**
+
+🎓 B.Tech CSE Student  
+🏫 Jodhpur Institute of Engineering & Technology (JIET), Jodhpur  
+📊 Aspiring Data Engineer  
+⚡ Skilled in Python, PySpark, SQL, Azure Data Factory, and Data Analytics
+
+### Connect With Me
+
+- GitHub: https://github.com/sannikumar85
+- LinkedIn: www.linkedin.com/in/sanni-kumar-gupta-95b1112b8
+
+---
+
+⭐ If you found this project useful, please consider giving it a star.
+
+### Made with ❤️ by Sanni Kumar Gupta
+
+© 2026 Sanni Kumar Gupta. All Rights Reserved.
+
 If you'd like, I can now:
 - embed smaller thumbnails instead of full-width images in the README, or
 - create a `run.bat` to automate the Windows setup and run steps, or
